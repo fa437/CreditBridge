@@ -2,6 +2,7 @@ import os
 
 from flask import Flask
 
+
 from app.extensions import db, migrate, login_manager, csrf
 
 
@@ -21,6 +22,7 @@ def create_app():
 
     # Initialise shared extensions.
     db.init_app(app)
+    from app import models 
     migrate.init_app(app, db)
     login_manager.init_app(app)
     csrf.init_app(app)
