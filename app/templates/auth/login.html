@@ -1,251 +1,357 @@
-<!DOCTYPE html> <!-- Declare this page as an HTML5 document. -->
-<!-- Set the document language to English. -->
+
+<!DOCTYPE html>
 <html lang="en">
-    <!-- Start page metadata and resources. -->
-    <head>
-        <!-- Use UTF-8 encoding for letters and special symbols. -->
-        <meta charset="utf-8"/>
-        <!-- Fit the page layout to phones and desktops. -->
-        <meta content="width=device-width, initial-scale=1" name="viewport"/>
-        <!-- Set the browser tab title. -->
-        <title>
-            Login | CreditBridge
-        </title> <!-- End the browser tab title. -->
-        <!-- Load the existing shared CSS design file. -->
-        <link href="css/styles.css" rel="stylesheet"/>
-    <!-- Shared application workflow components. -->
-    <link rel="stylesheet" href="css/workflow.css">
-    <!-- Finish the browser settings. -->
-        <link rel="stylesheet" href="css/final-polish.css">
-    <link rel="stylesheet" href="css/language.css"/>
+
+<head>
+
+    <!-- Character encoding. -->
+    <meta charset="utf-8"/>
+
+    <!-- Responsive layout for mobile devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+    <!-- Page title. -->
+    <title>Login | CreditBridge</title>
+
+
+    <!-- Main CreditBridge stylesheet. -->
+    <link
+        href="{{ url_for('static', filename='css/styles.css') }}"
+        rel="stylesheet"
+    />
+
+    <!-- Workflow stylesheet. -->
+    <link
+        href="{{ url_for('static', filename='css/workflow.css') }}"
+        rel="stylesheet"
+    />
+
+    <!-- Language stylesheet. -->
+    <link
+        href="{{ url_for('static', filename='css/language.css') }}"
+        rel="stylesheet"
+    />
+
 </head>
-    <!-- Start content shown in the browser. -->
-    <body>
-        <!-- Start the common website header. -->
-        <header>
-            <!-- Create the main navigation menu. -->
-            <nav class="nav">
-                <!-- Link to the homepage page. -->
-                <a class="brand" href="index.html">
-                    <!-- Visible page text: CREDIT -->
-                    CREDIT
-                    <!-- Create the b element. -->
-                    <b>
-                        <!-- Visible page text: BRIDGE. -->
-                        BRIDGE.
-                    <!-- Close the b element. -->
-                    </b>
-                <!-- End the link. -->
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER AND NAVIGATION
+    ====================================================== -->
+
+    <header>
+
+        <nav class="nav">
+
+            <!-- CreditBridge brand. -->
+            <a class="brand" href="{{ url_for('home') }}">
+                CREDIT <b>BRIDGE.</b>
+            </a>
+
+
+            <!-- Navigation links. -->
+            <div class="links">
+
+                <a href="{{ url_for('home') }}">
+                    Home
                 </a>
-                <!-- Group the navigation links. -->
-                <div class="links">
-                    <!-- Link to the homepage page. -->
-                    <a href="index.html">
-                        <!-- Visible page text: Home -->
-                        Home
-                    <!-- End the link. -->
-                    </a>
-                    <!-- Link to the process explanation page. -->
-                    <a href="how-it-works.html">
-                        <!-- Visible page text: How it works -->
-                        How it works
-                    <!-- End the link. -->
-                    </a>
-                    <!-- Link to the university selection page. -->
-                    <a href="apply.html" hidden>
-                        <!-- Visible page text: New application -->
-                        New application
-                    <!-- End the link. -->
-                    </a>
-                    <!-- Link to the login page. -->
-                    <a href="login.html" id="loginNav">
-                        <!-- Visible page text: Login -->
-                        Login
-                    <!-- End the link. -->
-                    </a>
-                    <!-- Group text for styling or dynamic updates. -->
-                    <span aria-live="polite" class="muted small hidden" id="signedInName">
-                    <!-- End this inline text container. -->
-                    </span>
-                    <!-- Link controlled by the site JavaScript. -->
-                    <a class="hidden" href="#" id="logoutNav">
-                        <!-- Visible page text: Logout -->
-                        Logout
-                    <!-- End the link. -->
-                    </a>
-                <!-- End this layout container. -->
-                </div>
-            <!-- End navigation. -->
-            </nav>
-        <!-- End the page header. -->
-        </header>
-        <!-- Start the main page content. -->
-        <main>
-            <!-- Create a layout container. -->
-            <div class="home-return">
-                <!-- Link to the homepage page. -->
-                <a aria-label="Back to CreditBridge home page" href="index.html">
-                    <!-- Visible page text: &larr; Back to Home -->
-                    &larr; Back to Home
-                <!-- End the link. -->
+
+                <a href="{{ url_for('auth.login') }}">
+                    Login
                 </a>
-            <!-- End this layout container. -->
+
             </div>
-            <!-- Start a related content section. -->
-            <section class="wrap">
-                <!-- Create a styled content panel. -->
-                <div class="panel form">
-                    <!-- Create a layout container. -->
-                    <div class="role-selection" id="roleSelection">
-                        <!-- Create a layout container. -->
-                        <div class="thd-heading">
-                            <!-- Visible page text: TECHNISCHE HOCHSCHULE -->
-                            TECHNISCHE HOCHSCHULE
-                            <!-- Create the strong element. -->
-                            <strong>
-                                <!-- Visible page text: DEGGENDORF &middot; THD -->
-                                DEGGENDORF &middot; THD
-                            <!-- Close the strong element. -->
-                            </strong>
-                        <!-- End this layout container. -->
-                        </div>
-                        <!-- Display instructions, descriptions, or status text. -->
-                        <p class="muted">
-                            <!-- Visible page text: Continue as ... -->
-                            Continue as ...
-                        <!-- End the paragraph. -->
-                        </p>
-                        <!-- Link to the login page. -->
-                        <a class="role-choice" href="login.html?role=student">
-                            <!-- Visible page text: Student -->
-                            Student
-                        <!-- End the link. -->
-                        </a>
-                        <!-- Link to the login page. -->
-                        <a class="role-choice" href="login.html?role=employee">
-                            <!-- Visible page text: Employee -->
-                            Employee
-                        <!-- End the link. -->
-                        </a>
-                    <!-- End this layout container. -->
-                    </div>
-                    <!-- Create a layout container. -->
-                    <div class="hidden" id="roleSignIn">
-                        <!-- Display instructions, descriptions, or status text. -->
-                        <p>
-                            <!-- Link to the login page. -->
-                            <a class="return-role" href="login.html">
-                                <!-- Visible page text: &larr; Choose another role -->
-                                &larr; Choose another role
-                            <!-- End the link. -->
-                            </a>
-                        <!-- End the paragraph. -->
-                        </p>
-                        <!-- Create a layout container. -->
-                        <div class="eyebrow" id="signInRoleHeading">
-                            <!-- Visible page text: STUDENT ACCESS -->
-                            STUDENT ACCESS
-                        <!-- End this layout container. -->
-                        </div>
-                        <!-- Display a section heading. -->
-                        <h1 class="wizard-step-title">
-                            <!-- Visible page text: Sign in -->
-                            Sign in
-                        <!-- End the section heading. -->
-                        </h1>
-                        <!-- Create a layout container. -->
-                        <div aria-live="polite" id="message">
-                        <!-- End this layout container. -->
-                        </div>
-                        <!-- Start the loginForm form. -->
-                        <form id="loginForm">
-                            <!-- Provide an input for loginRole. -->
-                            <input id="loginRole" name="role" type="hidden" value="student"/>
-                            <!-- Group a label and form field. -->
-                            <div class="field">
-                                <!-- Label the login email or username field. -->
-                                <label for="loginIdentifier" id="loginIdentifierLabel">
-                                    <!-- Visible page text: Email or Username -->
-                                    Email or Username
-                                <!-- End the form label. -->
-                                </label>
-                                <!-- Provide an input for login email or username. -->
-                                <input autocomplete="username" id="loginIdentifier" name="identifier" required="" type="text"/>
-                            <!-- End this layout container. -->
-                            </div>
-                            <!-- Group a label and form field. -->
-                            <div class="field">
-                                <!-- Label the login password field. -->
-                                <label for="loginPassword">
-                                    <!-- Visible page text: Password -->
-                                    Password
-                                <!-- End the form label. -->
-                                </label>
-                                <!-- Provide an input for login password. -->
-                                <input autocomplete="current-password" id="loginPassword" name="password" required="" type="password"/>
-                            <!-- End this layout container. -->
-                            </div>
-                            <!-- Create the form submission button. -->
-                            <button class="btn" type="submit">
-                                <!-- Visible page text: Login &rarr; -->
-                                Login &rarr;
-                            <!-- End the button. -->
-                            </button>
-                        <!-- End the form. -->
-                        </form>
-                    <!-- End this layout container. -->
-                    </div>
-                <!-- End this layout container. -->
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN LOGIN CONTENT
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- Return to the homepage. -->
+        <div class="home-return">
+
+            <a href="{{ url_for('home') }}">
+                &larr; Back to Home
+            </a>
+
+        </div>
+
+
+        <section class="wrap">
+
+
+            <!-- Login panel. -->
+            <div class="panel form">
+
+
+                <!-- University heading. -->
+                <div class="thd-heading">
+
+                    TECHNISCHE HOCHSCHULE
+
+                    <strong>
+                        DEGGENDORF &middot; THD
+                    </strong>
+
                 </div>
-            <!-- End this section. -->
-            </section>
-        <!-- End the main content. -->
-        </main>
-        <!-- Load existing site behaviour from app.js. -->
-        <script src="js/app.js">
-        </script> <!-- End the script block. -->
-        <!-- Run this page's JavaScript interactions. -->
-        <script>
-               // Start page-specific JavaScript without adding global variables.
-               (() => {
-                // Enable strict JavaScript checks.
-                'use strict';
-                // Read the currently signed-in user.
-                const activeUser = user();
-                // Build the user's displayed full name.
-                const fullName = activeUser
-                    // Continue the expression from the preceding line.
-                    ? ([activeUser.firstName, activeUser.lastName].filter(Boolean).join(' ') || activeUser.name || '')
-                    // Continue the expression from the preceding line.
-                    : '';
-                // Declare a value used by this page.
-                const namePlace = document.getElementById('signedInName');
-                // Check a condition before continuing.
-                if (namePlace && fullName) {
-                    // Update content shown on the page.
-                    namePlace.textContent = fullName;
-                    // Show or hide part of the interface.
-                    namePlace.classList.remove('hidden');
-                // Finish this code block or expression.
-                }
-                // Declare a value used by this page.
-                const welcome = document.getElementById('welcome');
-                // Check a condition before continuing.
-                if (welcome && fullName) {
-                    // Update content shown on the page.
-                    welcome.textContent = 'Welcome, ' + fullName + '.';
-                // Finish this code block or expression.
-                }
-            // Finish this code block or expression.
-            })();
-        </script> <!-- End the script block. -->
-    <!-- Finish the visible page. -->
-        <!-- Shared improvements: form help, progress, module search, and accessibility. -->
-    <script src="js/ui-enhancements.js"></script>
-    <!-- Shared multi-module, draft, and decision workflow. -->
-    <script src="js/workflow.js"></script>
-    <script src="js/final-polish.js"></script>
-    <script src="js/language.js"></script>
+
+
+                <!-- Login heading. -->
+                <div class="eyebrow">
+                    CREDITBRIDGE ACCOUNT
+                </div>
+
+
+                <h1 class="wizard-step-title">
+                    Sign in
+                </h1>
+
+
+                <p class="muted">
+                    Sign in using your university account.
+                </p>
+
+
+
+                <!-- =================================================
+                     FLASK FLASH MESSAGES
+                ================================================== -->
+
+                <div id="message" aria-live="polite">
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+
+                        {% for category, message in messages %}
+
+                            <div class="notice {{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endwith %}
+
+                </div>
+
+
+
+                <!-- =================================================
+                     LOGIN FORM
+                ================================================== -->
+
+                <form
+                    id="loginForm"
+                    method="POST"
+                    action="{{ url_for('auth.login', next=request.args.get('next')) }}"
+                >
+
+
+                    <!-- CSRF protection token. -->
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    />
+
+
+
+                    <!-- =================================================
+                         EMAIL ADDRESS
+                    ================================================== -->
+
+                    <div class="field">
+
+                        <label for="loginEmail">
+                            University Email Address
+                        </label>
+
+
+                        <input
+                            id="loginEmail"
+                            name="email"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="Enter your university email"
+                            required
+                        />
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         PASSWORD WITH EYE ICON
+                    ================================================== -->
+
+                    <div class="field">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+
+                        <div class="password-field">
+
+
+                            <!-- Password input. -->
+                            <input
+                                id="loginPassword"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                required
+                            />
+
+
+                            <!-- Password visibility button. -->
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-controls="loginPassword"
+                                aria-pressed="false"
+                            >
+
+                                <!-- Initial eye icon. -->
+                                <svg
+                                    id="eyeIcon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+
+                                    <path
+                                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"
+                                    />
+
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="3"
+                                    />
+
+                                </svg>
+
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         LOGIN BUTTON
+                    ================================================== -->
+
+                    <button class="btn" type="submit">
+                        Login &rarr;
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         PASSWORD VISIBILITY JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        // Get the password input field.
+        const passwordInput = document.getElementById("loginPassword");
+
+        // Get the eye icon button.
+        const togglePassword = document.getElementById("togglePassword");
+
+        // Get the SVG icon.
+        const eyeIcon = document.getElementById("eyeIcon");
+
+
+        // Listen for clicks on the eye icon.
+        togglePassword.addEventListener("click", function () {
+
+            // Check whether the password is currently hidden.
+            const isHidden = passwordInput.type === "password";
+
+
+            // Change the password visibility.
+            passwordInput.type = isHidden ? "text" : "password";
+
+
+            // Update the button's accessible description.
+            togglePassword.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+
+            // Update the accessibility state.
+            togglePassword.setAttribute(
+                "aria-pressed",
+                String(isHidden)
+            );
+
+
+            // Change the eye icon.
+            if (isHidden) {
+
+                // Crossed-out eye: password is visible.
+                eyeIcon.innerHTML = `
+                    <path d="M3 3l18 18"/>
+
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-4 4.7"/>
+
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.3 0 2.5-.3 3.5-.7"/>
+                `;
+
+            } else {
+
+                // Open eye: password is hidden.
+                eyeIcon.innerHTML = `
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+
+            }
+
+        });
+
+    </script>
+
+
 </body>
-<!-- Close the HTML document. -->
+
 </html>

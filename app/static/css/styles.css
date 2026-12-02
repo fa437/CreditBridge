@@ -305,3 +305,67 @@ footer { background: #f7f9fa; border-top: 1px solid var(--line); color: #62717e;
     .table-wrap tbody td[colspan] { padding: 16px; }
     .table-wrap td .btn { margin: 4px 6px 4px 0; }
 }
+
+/* =========================================================
+   CREDITBRIDGE PASSWORD VISIBILITY CONTROL
+========================================================= */
+
+/* Password input wrapper. */
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+/* Password input. */
+.password-field input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+/* Eye icon button inside the password input. */
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 4px;
+    border: none;
+    border-radius: 4px;
+
+    background: transparent;
+    color: #666;
+
+    cursor: pointer;
+}
+
+/* Eye icon appearance. */
+.password-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+/* Hover effect. */
+.password-toggle:hover {
+    color: #111;
+    background: rgba(0, 0, 0, 0.04);
+}
+
+/* Keyboard accessibility. */
+.password-toggle:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Prevent the icon button from shrinking. */
+.password-toggle {
+    flex-shrink: 0;
+}
